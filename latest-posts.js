@@ -22,11 +22,11 @@
       const date = document.createElement('time');
       date.dateTime = published.toISOString();
       date.textContent = published.toLocaleDateString('en-GB', {
-        day: 'numeric', month: 'long', year: 'numeric'
+        day: 'numeric', month: 'short', year: 'numeric'
       });
 
       const item = document.createElement('li');
-      item.append(' ', link, ' – ', date); // the first space separates the link from the CSS dash
+      item.append(' ', link, ' ', date); // the first space separates the link from the CSS dash
       return item;
     }));
   } catch (error) {
