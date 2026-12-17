@@ -7,7 +7,7 @@
     if (!response.ok) throw new Error(`Feed returned ${response.status}`);
 
     const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
-    const posts = [...xml.querySelectorAll('item')].slice(0, 6);
+    const posts = [...xml.querySelectorAll('item')].slice(0, 4);
     if (!posts.length) throw new Error('No posts found in the feed');
 
     list.replaceChildren(...posts.map((post) => {
