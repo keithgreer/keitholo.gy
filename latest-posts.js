@@ -13,8 +13,14 @@
     list.replaceChildren(...posts.map((post) => {
       const text = (tag) => post.querySelector(tag)?.textContent.trim() ?? '';
 
+      // UTM tags so visits from this list show up in the keithgreer.dev analytics
+      const url = new URL(text('link'));
+      url.searchParams.set('utm_source', 'keitholo.gy');
+      url.searchParams.set('utm_medium', 'referral');
+      url.searchParams.set('utm_campaign', 'latest-posts');
+
       const link = document.createElement('a');
-      link.href = text('link');
+      link.href = url;
       link.target = '_blank';
       link.textContent = text('title');
 
